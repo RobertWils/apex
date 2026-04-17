@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F5F0E8;
+  --alpine: #061A4D;
+  --racing: #0033A0;
+  --bwt: #FF87BD;
+  --bwt-dark: #55021A;
+  --ink: #061A4D;
+  --ink-muted: #4A5568;
+  --border: rgba(6, 26, 77, 0.12);
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.apex-card {
+  @apply bg-white rounded-card shadow-card;
+  border: 0.5px solid rgba(6, 26, 77, 0.1);
+}
+
+.btn-racing {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-medium text-white transition-colors;
+  background: #0033A0;
+}
+.btn-racing:hover { background: #061A4D; }
+.btn-racing:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-pink {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-medium text-white transition-colors;
+  background: #FF87BD;
+}
+.btn-pink:hover { background: #55021A; }
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-medium transition-colors;
+  color: #061A4D;
+  background: transparent;
+  border: 1px solid rgba(6, 26, 77, 0.2);
+}
+.btn-outline:hover { background: rgba(6, 26, 77, 0.04); }
+
+.nav-link {
+  @apply text-sm font-medium transition-colors;
+  color: #061A4D;
+}
+.nav-link:hover { color: #0033A0; }
+
+.stat-pill {
+  @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
+  background: white;
+  border: 0.5px solid rgba(6, 26, 77, 0.1);
+  color: #061A4D;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+}
+
+.progress-track {
+  @apply relative h-2 w-full rounded-full overflow-hidden;
+  background: rgba(6, 26, 77, 0.08);
+}
+.progress-fill {
+  @apply absolute inset-y-0 left-0 rounded-full;
+  background: linear-gradient(90deg, #FF87BD 0%, #FF5EA8 100%);
+  transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chevron-mark {
+  color: #FF87BD;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.testnet-banner {
+  background: #FFF4CC;
+  color: #5C4A00;
+  border-bottom: 1px solid rgba(92, 74, 0, 0.15);
+}
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16A34A;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] { -moz-appearance: textfield; }
