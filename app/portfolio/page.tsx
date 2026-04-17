@@ -170,9 +170,9 @@ export default function PortfolioPage() {
                 <Line
                   type="monotone"
                   dataKey="points"
-                  stroke="#FF87BD"
+                  stroke="#FF1E78"
                   strokeWidth={2.5}
-                  dot={{ fill: '#FF87BD', r: 4 }}
+                  dot={{ fill: '#FF1E78', r: 4 }}
                   activeDot={{ r: 6 }}
                 />
               </LineChart>

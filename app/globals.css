@@ -6,7 +6,7 @@
   --bg: #F5F0E8;
   --alpine: #061A4D;
   --racing: #0033A0;
-  --bwt: #FF87BD;
+  --bwt: #FF1E78;
   --bwt-dark: #55021A;
   --ink: #061A4D;
   --ink-muted: #4A5568;
@@ -38,7 +38,7 @@ body {
 
 .btn-pink {
   @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full font-medium text-white transition-colors;
-  background: #FF87BD;
+  background: #FF1E78;
 }
 .btn-pink:hover { background: #55021A; }
 
@@ -51,9 +51,24 @@ body {
 .btn-outline:hover { background: rgba(6, 26, 77, 0.04); }
 
 .nav-link {
-  @apply text-sm font-medium transition-colors;
+  @apply text-sm font-medium transition-colors relative pb-1;
   color: #061A4D;
 }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #FF1E78;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+.nav-link:hover::after,
+.nav-link.nav-link-active::after { transform: scaleX(1); }
 .nav-link:hover { color: #0033A0; }
 
 .stat-pill {
@@ -73,12 +88,12 @@ body {
 }
 .progress-fill {
   @apply absolute inset-y-0 left-0 rounded-full;
-  background: linear-gradient(90deg, #FF87BD 0%, #FF5EA8 100%);
+  background: linear-gradient(90deg, #FF1E78 0%, #D1004F 100%);
   transition: width 600ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .chevron-mark {
-  color: #FF87BD;
+  color: #FF1E78;
   font-weight: 900;
   line-height: 1;
 }

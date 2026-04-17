@@ -38,9 +38,30 @@ export default function DriftwallPage() {
             </div>
           </div>
 
-          <p className="text-xl text-ink-muted mb-8 leading-relaxed">
+          <p className="text-xl text-ink-muted mb-6 leading-relaxed">
             {allocation.tagline}
           </p>
+
+          <div className="grid sm:grid-cols-3 gap-3 mb-10">
+            <div className="apex-card p-4">
+              <div className="text-[11px] uppercase tracking-wider text-ink-muted mb-1">
+                Revenue share
+              </div>
+              <div className="font-bold text-alpine">5% protocol</div>
+            </div>
+            <div className="apex-card p-4">
+              <div className="text-[11px] uppercase tracking-wider text-ink-muted mb-1">
+                Implied valuation
+              </div>
+              <div className="font-bold text-alpine">$2,000,000</div>
+            </div>
+            <div className="apex-card p-4">
+              <div className="text-[11px] uppercase tracking-wider text-ink-muted mb-1">
+                Conversion rate
+              </div>
+              <div className="font-bold text-alpine">1 USDC = 10 DRIFT</div>
+            </div>
+          </div>
 
           <div className="prose prose-sm max-w-none mb-10">
             {allocation.description?.map((p, i) => (

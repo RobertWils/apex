@@ -15,10 +15,13 @@ export type Allocation = {
   minAllocation: number;
   tokenSymbol: string;
   rate: number;
+  revenueShare?: string;
+  impliedValuation?: number;
   description?: string[];
   features?: { title: string; body: string }[];
   links?: { label: string; href: string }[];
   featured?: boolean;
+  cohort?: boolean;
 };
 
 export const allocations: Allocation[] = [
@@ -37,6 +40,8 @@ export const allocations: Allocation[] = [
     minAllocation: 100,
     tokenSymbol: 'DRIFT',
     rate: 10,
+    revenueShare: '5% protocol revenue share',
+    impliedValuation: 2_000_000,
     featured: true,
     description: [
       'Driftwall is the first security layer built specifically for autonomous AI agents. Traditional AppSec tools were never designed for systems that reason, plan, and act on behalf of users — Driftwall is.',
@@ -62,36 +67,38 @@ export const allocations: Allocation[] = [
     ],
   },
   {
-    slug: 'metermind',
-    name: 'Metermind',
-    logoMark: 'MM',
-    logoBg: '#1E293B',
-    logoFg: '#FACC15',
-    category: 'AI Billing Infrastructure',
-    tagline: 'Outcome-based billing for the agent economy.',
+    slug: 'cohort-2',
+    name: 'Cohort II',
+    logoMark: 'II',
+    logoBg: '#061A4D',
+    logoFg: '#FF1E78',
+    category: 'AI + Blockchain',
+    tagline: 'The next wave of SVH portfolio startups. Opens Q2.',
     status: 'coming-q2',
-    target: 150_000,
+    target: 0,
     raised: 0,
     supporters: 0,
     minAllocation: 100,
-    tokenSymbol: 'METER',
+    tokenSymbol: 'TBA',
     rate: 10,
+    cohort: true,
   },
   {
-    slug: 'agentpassport',
-    name: 'AgentPassport',
-    logoMark: 'AP',
-    logoBg: '#1E293B',
-    logoFg: '#FF87BD',
-    category: 'AI Identity',
-    tagline: 'On-chain identity for autonomous agents.',
+    slug: 'cohort-3',
+    name: 'Cohort III',
+    logoMark: 'III',
+    logoBg: '#061A4D',
+    logoFg: '#FF1E78',
+    category: 'Scouting now',
+    tagline: 'Applications open Q3. Founders welcome — reach out.',
     status: 'coming-q3',
-    target: 200_000,
+    target: 0,
     raised: 0,
     supporters: 0,
     minAllocation: 100,
-    tokenSymbol: 'AGNT',
+    tokenSymbol: 'TBA',
     rate: 10,
+    cohort: true,
   },
 ];
 

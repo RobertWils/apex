@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useAccount } from 'wagmi';
 import type { Allocation } from '@/lib/mockData';
 import { formatUsdExact } from '@/lib/mockData';
@@ -37,8 +38,13 @@ export function AllocationWidget({ allocation }: { allocation: Allocation }) {
         </div>
         <p className="text-xs text-ink-muted mb-5">Sepolia testnet · demo</p>
 
-        <div className="progress-track mb-2">
-          <div className="progress-fill" style={{ width: `${pct}%` }} />
+        <div className="progress-track mb-2 overflow-hidden">
+          <motion.div
+            className="progress-fill"
+            initial={{ width: 0 }}
+            animate={{ width: `${pct}%` }}
+            transition={{ duration: 1, ease: 'easeOut', delay: 0.3 }}
+          />
         </div>
         <div className="flex justify-between text-xs mb-1">
           <span className="font-semibold text-alpine">
@@ -48,9 +54,34 @@ export function AllocationWidget({ allocation }: { allocation: Allocation }) {
             of {formatUsdExact(allocation.target)}
           </span>
         </div>
-        <div className="text-xs text-ink-muted mb-6">
+        <div className="text-xs text-ink-muted mb-5">
           {allocation.supporters} supporters · {pct.toFixed(2)}% funded
         </div>
+
+        {(allocation.revenueShare || allocation.impliedValuation) && (
+          <div className="mb-5 p-3 rounded-xl bg-bwt-pink/5 border border-bwt-pink/20 text-xs space-y-1.5">
+            {allocation.revenueShare && (
+              <div className="flex items-center gap-2 text-alpine">
+                <span className="text-bwt-pink font-bold">▸</span>
+                <span className="font-medium">{allocation.revenueShare}</span>
+              </div>
+            )}
+            {allocation.impliedValuation && (
+              <div className="flex items-center gap-2 text-alpine">
+                <span className="text-bwt-pink font-bold">▸</span>
+                <span className="font-medium">
+                  Implied valuation: {formatUsdExact(allocation.impliedValuation)}
+                </span>
+              </div>
+            )}
+            <div className="flex items-center gap-2 text-alpine">
+              <span className="text-bwt-pink font-bold">▸</span>
+              <span className="font-medium">
+                1 USDC = {allocation.rate} {allocation.tokenSymbol} points
+              </span>
+            </div>
+          </div>
+        )}
 
         <label className="block text-xs font-semibold text-alpine mb-2 uppercase tracking-wider">
           Amount (USDC)
@@ -93,13 +124,15 @@ export function AllocationWidget({ allocation }: { allocation: Allocation }) {
         </p>
 
         {isConnected ? (
-          <button
+          <motion.button
             onClick={() => setModalOpen(true)}
             disabled={!valid}
+            whileHover={valid ? { scale: 1.02 } : undefined}
+            whileTap={valid ? { scale: 0.98 } : undefined}
             className="btn-racing w-full"
           >
             Allocate {valid ? numeric : '—'} USDC →
-          </button>
+          </motion.button>
         ) : (
           <div className="w-full [&>*]:w-full [&>button]:!w-full [&>button]:!py-3">
             <WalletButton />

@@ -32,12 +32,19 @@ export default function LandingPage() {
               tomorrow.
             </p>
             <div className="flex flex-wrap gap-3 mb-10">
-              <Link href="/allocations" className="btn-racing">
-                Connect Wallet →
-              </Link>
-              <a href="#listings" className="btn-outline">
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Link href="/allocations" className="btn-racing">
+                  Connect Wallet →
+                </Link>
+              </motion.div>
+              <motion.a
+                href="#listings"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="btn-outline"
+              >
                 Explore Allocations
-              </a>
+              </motion.a>
             </div>
             <div className="flex flex-wrap gap-2">
               <span className="stat-pill">
@@ -65,7 +72,11 @@ export default function LandingPage() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:pl-8"
           >
-            <div className="apex-card p-7 relative">
+            <motion.div
+              whileHover={{ y: -4, boxShadow: '0 12px 28px rgba(6,26,77,0.10), 0 4px 10px rgba(6,26,77,0.06)' }}
+              transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+              className="apex-card p-7 relative"
+            >
               <span className="absolute -top-3 left-6 badge bg-bwt-pink text-white">
                 FEATURED ALLOCATION
               </span>
@@ -91,10 +102,12 @@ export default function LandingPage() {
               <p className="text-sm text-ink-muted mb-5 leading-relaxed">
                 {featured.tagline}
               </p>
-              <div className="progress-track mb-2">
-                <div
+              <div className="progress-track mb-2 overflow-hidden">
+                <motion.div
                   className="progress-fill"
-                  style={{ width: `${pct}%` }}
+                  initial={{ width: 0 }}
+                  animate={{ width: `${pct}%` }}
+                  transition={{ duration: 1, ease: 'easeOut', delay: 0.4 }}
                 />
               </div>
               <div className="flex justify-between text-xs mb-5">
@@ -105,6 +118,30 @@ export default function LandingPage() {
                   of ${featured.target.toLocaleString('en-US')} · {pct.toFixed(2)}%
                 </span>
               </div>
+
+              <div className="mb-5 p-3 rounded-xl bg-bwt-pink/5 border border-bwt-pink/20 text-xs space-y-1">
+                {featured.revenueShare && (
+                  <div className="flex items-center gap-2 text-alpine">
+                    <span className="text-bwt-pink font-bold">▸</span>
+                    <span className="font-medium">{featured.revenueShare}</span>
+                  </div>
+                )}
+                {featured.impliedValuation && (
+                  <div className="flex items-center gap-2 text-alpine">
+                    <span className="text-bwt-pink font-bold">▸</span>
+                    <span className="font-medium">
+                      Implied valuation: ${featured.impliedValuation.toLocaleString('en-US')}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center gap-2 text-alpine">
+                  <span className="text-bwt-pink font-bold">▸</span>
+                  <span className="font-medium">
+                    1 USDC = {featured.rate} {featured.tokenSymbol} points
+                  </span>
+                </div>
+              </div>
+
               <div className="flex items-center justify-between pt-4 border-t border-black/5 text-xs">
                 <span className="text-ink-muted">
                   {featured.supporters} supporters
@@ -114,13 +151,15 @@ export default function LandingPage() {
                   LIVE
                 </span>
               </div>
-              <Link
-                href={`/allocations/${featured.slug}`}
-                className="btn-racing w-full mt-5"
-              >
-                Allocate Now →
-              </Link>
-            </div>
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  href={`/allocations/${featured.slug}`}
+                  className="btn-racing w-full mt-5"
+                >
+                  Allocate Now →
+                </Link>
+              </motion.div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -199,11 +238,20 @@ export default function LandingPage() {
             View all →
           </Link>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {allocations.map((a, i) => (
-            <AllocationCard key={a.slug} allocation={a} index={i} />
+        <motion.div
+          className="grid md:grid-cols-3 gap-6"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-80px' }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.15 } },
+          }}
+        >
+          {allocations.map((a) => (
+            <AllocationCard key={a.slug} allocation={a} />
           ))}
-        </div>
+        </motion.div>
       </section>
     </div>
   );

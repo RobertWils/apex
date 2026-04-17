@@ -26,11 +26,19 @@ export default function AllocationsPage() {
         </p>
       </motion.div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {allocations.map((a, i) => (
-          <AllocationCard key={a.slug} allocation={a} index={i} />
+      <motion.div
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
+        }}
+      >
+        {allocations.map((a) => (
+          <AllocationCard key={a.slug} allocation={a} />
         ))}
-      </div>
+      </motion.div>
 
       <div className="mt-16 apex-card p-6 text-sm text-ink-muted leading-relaxed">
         <strong className="text-alpine">Disclaimer.</strong> All allocations

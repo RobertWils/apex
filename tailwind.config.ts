@@ -15,8 +15,8 @@ const config: Config = {
           racing: '#0033A0',
         },
         bwt: {
-          DEFAULT: '#FF87BD',
-          pink: '#FF87BD',
+          DEFAULT: '#FF1E78',
+          pink: '#FF1E78',
           dark: '#55021A',
         },
         ink: {
